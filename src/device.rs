@@ -1,11 +1,21 @@
-use crate::calibration::{
-    calibrate_pressure, calibrate_temperature, decode_i24, i24_to_f32, CalibrationCoeffs,
-};
-use crate::config::{Config, ConfigError, Mode, Oversampling, Rate};
-use crate::device_internal::{
-    calc_total_wait_ms, cfg_reg_value, inv_scale_factor, prs_cfg_value, tmp_cfg_value, PRODUCT_ID,
-    RESET_FIFO_FLUSH, RESET_SOFT_AND_FIFO_FLUSH,
-};
+use crate::calibration::calibrate_pressure;
+use crate::calibration::calibrate_temperature;
+use crate::calibration::decode_i24;
+use crate::calibration::i24_to_f32;
+use crate::calibration::CalibrationCoeffs;
+use crate::config::Config;
+use crate::config::ConfigError;
+use crate::config::Mode;
+use crate::config::Oversampling;
+use crate::config::Rate;
+use crate::device_internal::calc_total_wait_ms;
+use crate::device_internal::cfg_reg_value;
+use crate::device_internal::inv_scale_factor;
+use crate::device_internal::prs_cfg_value;
+use crate::device_internal::tmp_cfg_value;
+use crate::device_internal::PRODUCT_ID;
+use crate::device_internal::RESET_FIFO_FLUSH;
+use crate::device_internal::RESET_SOFT_AND_FIFO_FLUSH;
 use crate::register::Register;
 
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
@@ -197,7 +207,8 @@ impl FifoStatus {
 mod implementation {
     use super::*;
     use crate::bus::I2cBus;
-    use embedded_hal_async::{delay::DelayNs, i2c::I2c};
+    use embedded_hal_async::delay::DelayNs;
+    use embedded_hal_async::i2c::I2c;
     #[maybe_async_cfg::only_if(key = "async")]
     const ASYNC: bool = true;
     #[maybe_async_cfg::only_if(key = "sync")]

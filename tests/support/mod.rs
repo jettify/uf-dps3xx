@@ -2,7 +2,10 @@
 
 use std::future::Future;
 use std::sync::Arc;
-use std::task::{Context, Poll, Wake, Waker};
+use std::task::Context;
+use std::task::Poll;
+use std::task::Wake;
+use std::task::Waker;
 
 struct ThreadWake(std::thread::Thread);
 impl Wake for ThreadWake {

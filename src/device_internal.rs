@@ -1,4 +1,6 @@
-use crate::config::{Config, Oversampling, TemperatureSource};
+use crate::config::Config;
+use crate::config::Oversampling;
+use crate::config::TemperatureSource;
 
 // Low nibble of PROD_ID; the high nibble is the silicon revision.
 pub(crate) const PRODUCT_ID: u8 = 0x00;

@@ -1,5 +1,10 @@
-use embedded_hal_mock::eh1::i2c::{Mock as I2cMock, Transaction as I2cTransaction};
-use uf_dps3xx::{advanced::Register, Config, Dps3xx, I2cAddress, Poll};
+use embedded_hal_mock::eh1::i2c::Mock as I2cMock;
+use embedded_hal_mock::eh1::i2c::Transaction as I2cTransaction;
+use uf_dps3xx::advanced::Register;
+use uf_dps3xx::Config;
+use uf_dps3xx::Dps3xx;
+use uf_dps3xx::I2cAddress;
+use uf_dps3xx::Poll;
 
 const ADDR: u8 = 0x76;
 

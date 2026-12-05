@@ -21,11 +21,23 @@ mod scenarios {
     #[maybe_async_cfg::only_if(key = "async")]
     const ASYNC: bool = true;
     use embedded_hal_async::delay::DelayNs;
-    use embedded_hal_mock::eh1::i2c::{Mock as I2cMock, Transaction as I2cTransaction};
-    use uf_dps3xx::{
-        advanced::Register, Config, ConfigError, Dps3xx, Error, FifoConfig, FifoEntry, I2cAddress,
-        InitStage, Mode, Oversampling, Poll, Rate, Sample, TemperatureSource,
-    };
+    use embedded_hal_mock::eh1::i2c::Mock as I2cMock;
+    use embedded_hal_mock::eh1::i2c::Transaction as I2cTransaction;
+    use uf_dps3xx::advanced::Register;
+    use uf_dps3xx::Config;
+    use uf_dps3xx::ConfigError;
+    use uf_dps3xx::Dps3xx;
+    use uf_dps3xx::Error;
+    use uf_dps3xx::FifoConfig;
+    use uf_dps3xx::FifoEntry;
+    use uf_dps3xx::I2cAddress;
+    use uf_dps3xx::InitStage;
+    use uf_dps3xx::Mode;
+    use uf_dps3xx::Oversampling;
+    use uf_dps3xx::Poll;
+    use uf_dps3xx::Rate;
+    use uf_dps3xx::Sample;
+    use uf_dps3xx::TemperatureSource;
 
     const ADDR: u8 = 0x76;
 

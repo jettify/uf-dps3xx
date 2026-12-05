@@ -1,16 +1,32 @@
-use super::{asynchronous::init_expectations, support::block_on};
-use embedded_hal::i2c::{ErrorKind, ErrorType, I2c as BlockingI2c, Operation};
-use embedded_hal_async::{delay::DelayNs, i2c::I2c};
-use embedded_hal_mock::eh1::i2c::{Mock, Transaction};
-use std::cell::{Cell, RefCell};
-use std::future::{poll_fn, Future};
+use super::asynchronous::init_expectations;
+use super::support::block_on;
+use embedded_hal::i2c::ErrorKind;
+use embedded_hal::i2c::ErrorType;
+use embedded_hal::i2c::I2c as BlockingI2c;
+use embedded_hal::i2c::Operation;
+use embedded_hal_async::delay::DelayNs;
+use embedded_hal_async::i2c::I2c;
+use embedded_hal_mock::eh1::i2c::Mock;
+use embedded_hal_mock::eh1::i2c::Transaction;
+use std::cell::Cell;
+use std::cell::RefCell;
+use std::future::poll_fn;
+use std::future::Future;
 use std::rc::Rc;
 use std::sync::Arc;
-use std::task::{Context, Poll, Wake, Waker};
-use uf_dps3xx::{
-    AsyncDps3xx, Config, Error, FifoConfig, FifoEntry, I2cAddress, InitStage, Mode,
-    Poll as InitPoll,
-};
+use std::task::Context;
+use std::task::Poll;
+use std::task::Wake;
+use std::task::Waker;
+use uf_dps3xx::AsyncDps3xx;
+use uf_dps3xx::Config;
+use uf_dps3xx::Error;
+use uf_dps3xx::FifoConfig;
+use uf_dps3xx::FifoEntry;
+use uf_dps3xx::I2cAddress;
+use uf_dps3xx::InitStage;
+use uf_dps3xx::Mode;
+use uf_dps3xx::Poll as InitPoll;
 
 const ADDR: u8 = 0x76;
 

@@ -85,11 +85,15 @@ pub(crate) fn calibrate_pressure(
 
 #[cfg(test)]
 mod tests {
-    use super::{
-        calibrate_pressure, calibrate_temperature, decode_i12_high, decode_i12_low, decode_i24,
-        i24_to_f32, CalibrationCoeffs,
-    };
-    use crate::{config::Oversampling, device_internal::inv_scale_factor};
+    use super::calibrate_pressure;
+    use super::calibrate_temperature;
+    use super::decode_i12_high;
+    use super::decode_i12_low;
+    use super::decode_i24;
+    use super::i24_to_f32;
+    use super::CalibrationCoeffs;
+    use crate::config::Oversampling;
+    use crate::device_internal::inv_scale_factor;
 
     #[test]
     fn test_decode_i12_negative_and_positive() {

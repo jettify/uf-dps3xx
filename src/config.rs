@@ -1,4 +1,5 @@
-use crate::device_internal::{calc_busy_time_units, MAX_BUSYTIME_UNITS};
+use crate::device_internal::calc_busy_time_units;
+use crate::device_internal::MAX_BUSYTIME_UNITS;
 
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Default, Clone, Copy, Debug, Eq, PartialEq)]
@@ -345,7 +346,12 @@ impl Config {
 
 #[cfg(test)]
 mod tests {
-    use super::{Config, ConfigError, Mode, Oversampling, Rate, TemperatureSource};
+    use super::Config;
+    use super::ConfigError;
+    use super::Mode;
+    use super::Oversampling;
+    use super::Rate;
+    use super::TemperatureSource;
 
     #[test]
     fn budgets_follow_active_channels_and_ignore_command_rates() {
